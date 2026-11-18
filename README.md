@@ -40,6 +40,16 @@ Preventing Hallucinations: If we feed an "ATO Agent" a transaction that is actua
 
 In a real-world sprint, we ship the Domain-to-Director pipeline first to prove value and baseline the latency, and then introduce a routing layer only when compute costs force our hand.
 
+# Type I Errors (False Positives — Friction & False Declines)
+What it is: A legitimate transaction made by a real user is flagged, challenged with multi-factor authentication (MFA), or outright declined.
+
+The Business Impact:
+
+Immediate Cart Abandonment: If a user is wrongly declined at checkout, they rarely retry. They switch to a competitor, representing an immediate loss of Gross Merchandise Value (GMV) and revenue.
+
+Customer Lifetime Value (LTV) Destruction: High false decline rates permanently alienate high-value power users, destroying long-term retention. Bay Area risk teams treat false declines as a far more toxic failure mode than small fraud losses because of the compounding effect on user acquisition costs.
+
+
 # Agentic AI for Fraud Triage: A Hybrid ML Architecture
 
 This repository demonstrates an enterprise-grade fraud detection pipeline that bridges traditional high-speed machine learning with modern generative AI. 
