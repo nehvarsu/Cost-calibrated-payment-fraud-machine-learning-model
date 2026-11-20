@@ -76,3 +76,8 @@ A critical bottleneck in financial crime operations is translating statistical r
 * **Zero-Cost Cloud Implementation:** Built entirely on Kaggle datasets and the Gemini API Free Tier.
 * **Resilient API Guardrails:** Includes automated rate-limit handling (15 RPM compliance) and asynchronous execution (`kickoff_async()`) to bypass Colab event loop collisions.
 * **Secure Execution:** Architecture relies entirely on native secret managers, ensuring zero API key leakage.
+
+## Topology related output
+
+<img width="1789" height="1145" alt="download" src="https://github.com/user-attachments/assets/2d65ecee-9323-4daa-850d-8e8ed6aa8f64" />
+
