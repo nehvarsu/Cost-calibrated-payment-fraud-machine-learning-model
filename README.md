@@ -19,6 +19,13 @@ This project tackles a major bottleneck in financial crime operations: translati
 * **Environment:** Python, Google Colab
 
 ## Key Features
+
+# Framed threshold selection as a cost-sensitive decision policy rather than a static classification cutoff—balancing missed-fraud chargeback exposure against false-decline friction, and routing borderline risk into step-up verification instead of hard blocks
+
+# 
+
+
+
 * **Zero-Cost Cloud Implementation:** Built entirely on Kaggle datasets and the Gemini API Free Tier.
 * **Resilient API Guardrails:** Includes custom circuit breakers, automated rate-limit handling (15 RPM compliance), and dynamic model discovery to bypass SDK namespace collisions.
 * **Safe Secrets Management:** Architecture relies on Colab's native Secrets manager, ensuring zero API key leakage in the public repository.
