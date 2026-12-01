@@ -10,7 +10,7 @@ This project tackles a major bottleneck in financial crime operations: translati
 ## Architecture
 1. **The Core Classifier (XGBoost):** Ingests the IEEE-CIS Fraud Detection dataset (memory-optimized) to generate rapid baseline probability scores for fraudulent transactions.
 2. **Contextual Embeddings (LangChain & Gemini API):** Transforms raw categorical data (card types, email domains) into unstructured text memos, which are vectorized using Google's `text-embedding-004` (via dynamic API discovery) to capture semantic relationships.
-3. **Agentic Explainability (CrewAI):** An autonomous `Senior AML Compliance Analyst` AI agent evaluates flagged transactions. It acts as an asynchronous investigator, translating the numerical anomaly into a 3-sentence, human-readable compliance report.
+3. **OPTIONAL: Depending on latency cost: Agentic Explainability (CrewAI):** An autonomous `Senior AML Compliance Analyst` AI agent evaluates flagged transactions. It acts as an asynchronous investigator, translating the numerical anomaly into a 3-sentence, human-readable compliance report.
 
 ## Technical Stack
 * **Modeling:** XGBoost, Scikit-Learn, Pandas
