@@ -1,6 +1,7 @@
 # Cost Calibrated Fraud Decision Engine & Asynchronous Agentic Triage
 
 A payment risk decision system combining low-latency tabular scoring (XGBoost + post-hoc calibration) and unit-economic routing with a gated, asynchronous investigation layer.
+
 Cost-calibrated payment fraud decision engine (XGBoost + 3-tier unit-economic routing) with gated asynchronous CrewAI + Gemini investigator triage.
 
 # Business Context & Decision Economics
