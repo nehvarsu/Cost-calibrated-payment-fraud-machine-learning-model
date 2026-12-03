@@ -1,1 +1,8 @@
+## Business Context & Engineering Decisions
 
+I built **`sentinel-cost-router`** to model how a production payment risk engine balances **fraud loss containment** against **checkout conversion and latency SLAs**:
+
+* **Priced Asymmetric Trade-Offs:** Missing a fraudulent payment (`cost_fn = $180` in chargeback principal and fees) costs ~7× more than falsely declining a legitimate buyer (`cost_fp = $25` in lost margin and LTV). Rather than using a default `0.50` cutoff, I formulated threshold selection as an expected-cost optimization problem.
+* **Replaced Binary Blocking With 3-Tier Routing:** Hard-declining borderline transactions burns good customers. I introduced a **`step_up_mfa`** tier (`cost_mfa_ops = $0.50`, weighted by expected MFA abandonment and fraud catch rates) and jointly optimized `(t_step_up, t_block)` so ambiguous risk gets challenged while low-risk traffic approves frictionlessly.
+* **Calibrated Probabilities Before Applying Dollar Costs:** Because raw XGBoost scores reflect rank order rather than true empirical risk, I added post-hoc calibration (`CalibratedClassifierCV` + `FrozenEstimator`) on a held-out slice and documented where small positive counts cause isotonic step-ties (`0.1429`) versus smoother sigmoid scaling.
+* **Kept GenAI Out of the Synchronous Checkout Path:** Invoking an LLM on every authorization request breaks sub-100ms latency budgets and inflates unit costs. I gated the `CrewAI` + `Gemini` triage workflow strictly to non-approved transactions (`step_up_mfa` and `hard_decline`, ~4.5% of eval volume) with a Pydantic output schema (`FraudTriageBrief`) and a deterministic rule-based fallback.
