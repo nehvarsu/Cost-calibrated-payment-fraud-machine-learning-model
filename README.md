@@ -1,12 +1,13 @@
-Cost-Calibrated Fraud Decision Engine & Asynchronous Agentic Triage
+# Cost Calibrated Fraud Decision Engine & Asynchronous Agentic Triage
+
 A payment risk decision system combining low-latency tabular scoring (XGBoost + post-hoc calibration) and unit-economic routing with a gated, asynchronous investigation layer (CrewAI + Gemini).
 
-Business Context & Decision Economics
-Payment fraud systems operate under a direct revenue-vs.-risk trade-off:
+# Business Context & Decision Economics
+Payment fraud systems operate under a direct revenue vs risk trade-off:
 
-Missed Fraud (False Negatives): Absorbs direct chargeback principal, network dispute fees, and operational recovery overhead (cost_fn = $180).
+  Missed Fraud (False Negatives): Absorbs direct chargeback principal, network dispute fees, and operational recovery overhead (cost_fn = $180).
 
-False Declines (False Positives): Blocks legitimate buyers at checkout, sacrificing immediate margin, customer trust, and future lifetime value (cost_fp = $25).
+  False Declines (False Positives): Blocks legitimate buyers at checkout, sacrificing immediate margin, customer trust, and future lifetime value (cost_fp = $25).
 
 Friction-Adjusted Routing: A binary approve / block policy forces borderline transactions into costly hard declines. Introducing a middle step_up_mfa tier isolates ambiguous risk for lightweight verification while keeping clean traffic frictionless.
 
